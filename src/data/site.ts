@@ -12,20 +12,12 @@ export const SITE = {
     { value: "9", label: "Columns" },
   ],
 
-  tableau: {
-    enabled: false,
-    embedUrl: "",
-    publicUrl:
-      "https://nix415.github.io/sql-marketing-portfolio/PASTE_YOUR_TABLEAU_PUBLIC_URL_HERE",
-  },
-
   techStack: [
     "SQL",
     "SQLite",
     "DB Browser for SQLite",
     "CTEs",
     "Window functions",
-    "Tableau Public",
     "React",
     "TypeScript",
   ],

@@ -1,11 +1,11 @@
 /**
  * All five SQL analyses, exactly as they appear in the .sql files at
  * /public/queries, plus the marketing context a recruiter wants to see:
- * the business question, the approach, the techniques used, and an
- * illustrative result snippet for each query.
+ * the business question, the approach, the techniques used, and the
+ * result of the headline queries.
  *
- * Sample result rows are illustrative — based on the shape the query
- * returns, not on a live run of the dataset.
+ * Result rows are real output from running the queries in SQLite against
+ * /data/customer_segmentation_data.csv.
  */
 
 export type ResultTable = {
@@ -96,11 +96,11 @@ ORDER BY cc.customer_count DESC;`,
           ],
           numCols: [1, 2, 3, 4, 5],
           rows: [
-            ["Electronics", 234, "23.4", 71250.0, 56.1, 78.4],
-            ["Clothing", 218, "21.8", 68940.0, 54.8, 72.6],
-            ["Groceries", 196, "19.6", 65120.0, 49.3, 41.2],
-            ["Home Goods", 182, "18.2", 70010.0, 52.7, 84.1],
-            ["Sports", 170, "17.0", 67830.0, 58.2, 76.9],
+            ["Electronics", 215, "21.5", 89111.34, 50.3, 496.63],
+            ["Sports", 210, "21.0", 87563.2, 51.01, 481.95],
+            ["Home & Garden", 206, "20.6", 88900.51, 49.14, 505.6],
+            ["Groceries", 199, "19.9", 87691.37, 51.26, 487.28],
+            ["Clothing", 170, "17.0", 89350.01, 51.98, 489.65],
           ],
         },
       },
@@ -233,9 +233,9 @@ FROM funnel;`,
           numCols: [1, 2, 3],
           rows: [
             ["1 · All Users", 1000, "100.0", "—"],
-            ["2 · Engaged", 612, "61.2", "38.8"],
-            ["3 · Active Buyers", 318, "52.0", "48.0"],
-            ["4 · High-Value", 184, "57.9", "42.1"],
+            ["2 · Engaged", 608, "60.8", "39.2"],
+            ["3 · Active Buyers", 461, "75.8", "24.2"],
+            ["4 · High-Value", 424, "92.0", "8.0"],
           ],
         },
       },
@@ -295,7 +295,7 @@ ORDER BY buyer_to_highval_rate DESC;`,
       },
     ],
     takeaway:
-      "The biggest leak sits between 'Engaged' and 'Active Buyer' — the people who care but haven't converted. That's where retargeting and nurture spend should go. Categories with high high-value-rate deserve more top-of-funnel investment because they yield the best downstream ROI.",
+      "The biggest leak is at the top: 39.2% of customers never reach 'Engaged', compared with a 24.2% drop from 'Engaged' to 'Active Buyer'. That's where onboarding and engagement campaigns should go first, with retargeting for engaged customers who aren't buying yet. Categories with high high-value-rate deserve more top-of-funnel investment because they yield the best downstream ROI.",
   },
 
   // ────────────────────────────────────────────────────────────
@@ -366,13 +366,16 @@ ORDER BY cohort_year;`,
           columns: ["cohort_year", "cohort_size", "retained", "retention %"],
           numCols: [0, 1, 2, 3],
           rows: [
-            [0, 142, 47, "33.1"],
-            [1, 138, 51, "37.0"],
-            [2, 156, 64, "41.0"],
-            [3, 161, 71, "44.1"],
-            [4, 145, 56, "38.6"],
-            [5, 128, 39, "30.5"],
-            [6, 130, 32, "24.6"],
+            [1, 95, 55, "57.9"],
+            [2, 109, 67, "61.5"],
+            [3, 95, 58, "61.1"],
+            [4, 94, 66, "70.2"],
+            [5, 125, 80, "64.0"],
+            [6, 96, 64, "66.7"],
+            [7, 94, 62, "66.0"],
+            [8, 88, 62, "70.5"],
+            [9, 108, 79, "73.1"],
+            [10, 96, 68, "70.8"],
           ],
         },
       },
@@ -482,11 +485,11 @@ ORDER BY cr.total_revenue DESC;`,
           columns: ["channel", "customers", "total_rev", "% rev", "AOV"],
           numCols: [1, 2, 3, 4],
           rows: [
-            ["Electronics", 234, "18,358.20", "24.6", "78.45"],
-            ["Home Goods", 182, "15,306.20", "20.5", "84.10"],
-            ["Sports", 170, "13,073.00", "17.5", "76.90"],
-            ["Clothing", 218, "15,826.80", "21.2", "72.60"],
-            ["Groceries", 196, "8,075.20", "10.8", "41.20"],
+            ["Electronics", 215, "106,775.94", "21.7", "496.63"],
+            ["Home & Garden", 206, "104,153.73", "21.2", "505.60"],
+            ["Sports", 210, "101,210.17", "20.6", "481.95"],
+            ["Groceries", 199, "96,968.60", "19.7", "487.28"],
+            ["Clothing", 170, "83,240.23", "16.9", "489.65"],
           ],
         },
       },
@@ -642,9 +645,9 @@ ORDER BY
           ],
           numCols: [1, 2, 3, 4, 5],
           rows: [
-            ["High Value", 218, 78420.5, 64.2, 22.1, 92.4],
-            ["Mid Value", 511, 67910.2, 52.4, 14.6, 65.3],
-            ["Low Value", 271, 60540.8, 41.7, 7.3, 38.1],
+            ["High Value", 379, 87805.25, 51.1, 34.9, 662.04],
+            ["Mid Value", 467, 89782.53, 50.7, 24.3, 441.32],
+            ["Low Value", 154, 86325.79, 49.6, 13.3, 229.48],
           ],
         },
       },

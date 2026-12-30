@@ -10,7 +10,19 @@ customer marketing dataset:
 5. RFM Segmentation
 
 Each analysis has its own deep-dive page with the business question, the
-SQL queries, sample results, and a marketing takeaway.
+SQL queries, real query results, and a marketing takeaway. An interactive
+dashboard on the landing page recomputes all five analyses as you filter.
+
+## Data
+
+[`data/customer_segmentation_data.csv`](./data/customer_segmentation_data.csv)
+is the synthetic, CC0-licensed
+[Customer Segmentation Data for Marketing Analysis](https://www.kaggle.com/datasets/fahmidachowdhury/customer-segmentation-data-for-marketing-analysis)
+from Kaggle. To regenerate the dashboard's data file from it:
+
+```bash
+python3 scripts/build_dashboard_data.py
+```
 
 ## Tech stack
 

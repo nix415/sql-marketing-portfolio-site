@@ -52,8 +52,8 @@ export default function Landing() {
       >
         <PageHeader
           eyebrow="Visualization"
-          title="Tableau dashboard."
-          description="The same five analyses, visualized interactively — channel mix, funnel drop-off, cohort retention, revenue ROI, and RFM segments in one explorable dashboard."
+          title="Interactive dashboard."
+          description="The same five analyses in one view. Filter by channel, gender, or age and every chart recalculates."
         />
         <div
           className="mx-auto max-w-6xl px-6 pb-24 hero-rise"
